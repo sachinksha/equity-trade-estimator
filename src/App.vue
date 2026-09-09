@@ -30,7 +30,9 @@ const {
   symbol,
   tradeType,
   buyPrice,
+  investmentBudget,
   qty,
+  suggestedQty,
   targetPrice,
   slPrice,
   tradeStats,
@@ -38,8 +40,10 @@ const {
   slGrossLossPercent,
   breakEvenPrice,
   setTargetFromNetProfit,
+  setTargetFromNetProfitPercent,
   setTargetFromPercentage,
   setSlFromNetLoss,
+  setSlFromNetLossPercent,
   setSlFromPercentage,
   resetCalculator
 } = useTradeCalculator();
@@ -68,6 +72,7 @@ const handleSelectTrade = (record: HistoryRecord) => {
   symbol.value = record.symbol === 'UNNAMED' ? '' : record.symbol;
   tradeType.value = record.tradeType;
   buyPrice.value = record.buyPrice;
+  investmentBudget.value = '';
   qty.value = record.qty;
   targetPrice.value = record.targetPrice;
   slPrice.value = record.slPrice;
@@ -104,7 +109,9 @@ const handleSelectTrade = (record: HistoryRecord) => {
             v-model:symbol="symbol"
             v-model:tradeType="tradeType"
             v-model:buyPrice="buyPrice"
+            v-model:investmentBudget="investmentBudget"
             v-model:qty="qty"
+            :suggestedQty="suggestedQty"
           />
 
           <EstimatorBoard 
@@ -117,8 +124,10 @@ const handleSelectTrade = (record: HistoryRecord) => {
             :slGrossLossPercent="slGrossLossPercent"
             :breakEvenPrice="breakEvenPrice"
             @update:targetFromNetProfit="setTargetFromNetProfit"
+            @update:targetFromNetProfitPercent="setTargetFromNetProfitPercent"
             @update:targetFromPercent="setTargetFromPercentage"
             @update:slFromNetLoss="setSlFromNetLoss"
+            @update:slFromNetLossPercent="setSlFromNetLossPercent"
             @update:slFromPercent="setSlFromPercentage"
             @saveRecord="handleSaveRecord"
           />

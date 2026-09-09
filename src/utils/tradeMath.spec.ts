@@ -1,8 +1,13 @@
 import { describe, it, expect } from 'vitest';
-import { calculateTradeStats } from './tradeMath';
-import { calculateBreakEvenPrice } from './tradeMath';
+import { calculateBreakEvenPrice, calculateSuggestedQuantity, calculateTradeStats } from './tradeMath';
 
 describe('Trade Math Calculations (Based on CN Exp Wrkg.xlsx)', () => {
+
+  it('should calculate the whole quantity affordable within an investment budget', () => {
+    expect(calculateSuggestedQuantity(10000, 2500)).toBe(4);
+    expect(calculateSuggestedQuantity(9999, 2500)).toBe(3);
+    expect(calculateSuggestedQuantity(1000, 2500)).toBe(0);
+  });
 
   it('should perfectly match the TVSMOTOR intraday trade from the trusted spreadsheet', () => {
     const stats = calculateTradeStats({

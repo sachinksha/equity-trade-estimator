@@ -1,5 +1,5 @@
 import { ref, computed, watch } from 'vue';
-import { calculateTradeStats, calculateSellPriceForNetProfit, calculateSlPriceForNetLoss, calculateBreakEvenPrice } from '../utils/tradeMath';
+import { calculateTradeStats, calculateSellPriceForNetProfit, calculateSlPriceForNetLoss, calculateBreakEvenPrice, calculateSuggestedQuantity } from '../utils/tradeMath';
 
 /**
  * Central state management and business logic hook for the Trade Estimator.
@@ -15,6 +15,8 @@ export function useTradeCalculator() {
   const tradeType = ref<'delivery' | 'intraday'>('delivery');
   /** The average acquisition price of the script. */
   const buyPrice = ref<number | ''>('');
+  /** The maximum amount the user wants to invest in the position. */
+  const investmentBudget = ref<number | ''>('');
   /** The total volume of shares purchased. */
   const qty = ref<number | ''>('');
   /** The desired selling price for securing a profit. */
@@ -35,6 +37,12 @@ export function useTradeCalculator() {
       tradeType: tradeType.value
     });
   });
+
+  /** The maximum whole-share quantity affordable at the entered buy price. */
+  const suggestedQty = computed(() => calculateSuggestedQuantity(
+    Number(investmentBudget.value) || 0,
+    Number(buyPrice.value) || 0
+  ));
 
   /**
    * The break-even selling price (rounded to 2 decimals) where net P/L becomes zero.
@@ -79,6 +87,14 @@ export function useTradeCalculator() {
     targetPrice.value = calculateSellPriceForNetProfit(p, q, desiredNetProfit, tradeType.value);
   };
 
+  /** Sets the target price for a desired net return percentage. */
+  const setTargetFromNetProfitPercent = (percentage: number) => {
+    const investment = Number(buyPrice.value) * Number(qty.value);
+    if (!investment) return;
+
+    setTargetFromNetProfit(investment * (percentage / 100));
+  };
+
   /**
    * Sets the `targetPrice` based on a straightforward percentage increase from the buy price.
    * 
@@ -115,6 +131,14 @@ export function useTradeCalculator() {
     slPrice.value = calculateSlPriceForNetLoss(p, q, desiredNetLoss, tradeType.value);
   };
 
+  /** Sets the stop-loss price for a desired net loss percentage. */
+  const setSlFromNetLossPercent = (percentage: number) => {
+    const investment = Number(buyPrice.value) * Number(qty.value);
+    if (!investment) return;
+
+    setSlFromNetLoss(investment * (percentage / 100));
+  };
+
   // Watcher: Automatically initializes standard 2% bounds when initial values are typed.
   watch([buyPrice, qty], ([newBuyPrice, newQty], [oldBuyPrice]) => {
     if (newBuyPrice && newQty && !oldBuyPrice) {
@@ -130,6 +154,7 @@ export function useTradeCalculator() {
   const resetCalculator = () => {
     symbol.value = '';
     buyPrice.value = '';
+    investmentBudget.value = '';
     qty.value = '';
     targetPrice.value = '';
     slPrice.value = '';
@@ -139,16 +164,20 @@ export function useTradeCalculator() {
     symbol,
     tradeType,
     buyPrice,
+    investmentBudget,
     qty,
+    suggestedQty,
     targetPrice,
     slPrice,
     tradeStats,
     targetNetProfitPercent,
     slGrossLossPercent,
     setTargetFromNetProfit,
+    setTargetFromNetProfitPercent,
     setTargetFromPercentage,
     setSlFromPercentage,
     setSlFromNetLoss,
+    setSlFromNetLossPercent,
     resetCalculator
     ,
     breakEvenPrice

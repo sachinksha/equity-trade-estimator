@@ -1,5 +1,14 @@
 import { BROKERAGE_CONFIG } from '../constants/fees.config';
 
+/**
+ * Calculates the number of whole shares affordable within an investment budget.
+ */
+export function calculateSuggestedQuantity(budget: number, buyPrice: number): number {
+  if (budget <= 0 || buyPrice <= 0) return 0;
+
+  return Math.floor(budget / buyPrice);
+}
+
 export interface TradeParams {
   buyPrice: number;
   qty: number;

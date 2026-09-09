@@ -17,8 +17,10 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'update:targetFromNetProfit', value: number): void;
+  (e: 'update:targetFromNetProfitPercent', value: number): void;
   (e: 'update:targetFromPercent', value: number): void;
   (e: 'update:slFromNetLoss', value: number): void;
+  (e: 'update:slFromNetLossPercent', value: number): void;
   (e: 'update:slFromPercent', value: number): void;
   (e: 'saveRecord'): void;
 }>();
@@ -77,6 +79,9 @@ const formatCurrency = (val: number) => {
 };
 
 const isReady = computed(() => Number(props.buyPrice) > 0 && Number(props.qty) > 0);
+
+const targetPresets = [2, 5, 10, 15];
+const stopLossPresets = [1, 2, 3, 5];
 </script>
 
 <template>
@@ -122,6 +127,19 @@ const isReady = computed(() => Number(props.buyPrice) > 0 && Number(props.qty) >
           />
         </div>
 
+        <div class="preset-group" aria-label="Target net return presets">
+          <span class="preset-label">Quick net return</span>
+          <button
+            v-for="percentage in targetPresets"
+            :key="`target-${percentage}`"
+            type="button"
+            class="preset-btn"
+            @click="emit('update:targetFromNetProfitPercent', percentage)"
+          >
+            +{{ percentage }}%
+          </button>
+        </div>
+
         <!-- Breakdown Details -->
         <div class="breakdown">
           <div class="flex-row space-between">
@@ -165,6 +183,19 @@ const isReady = computed(() => Number(props.buyPrice) > 0 && Number(props.qty) >
             v-model.number="slPercentInput" 
             min="-50" max="50" step="0.1" 
           />
+        </div>
+
+        <div class="preset-group" aria-label="Stop loss net loss presets">
+          <span class="preset-label">Quick net loss</span>
+          <button
+            v-for="percentage in stopLossPresets"
+            :key="`stop-loss-${percentage}`"
+            type="button"
+            class="preset-btn"
+            @click="emit('update:slFromNetLossPercent', percentage)"
+          >
+            -{{ percentage }}%
+          </button>
         </div>
 
         <!-- NEW: Stop Loss Breakdown Details -->
@@ -288,6 +319,33 @@ const isReady = computed(() => Number(props.buyPrice) > 0 && Number(props.qty) >
 .slider-group {
   margin-top: var(--spacing-md);
   margin-bottom: var(--spacing-md);
+}
+
+.preset-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+}
+
+.preset-label {
+  width: 100%;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.preset-btn {
+  height: 32px;
+  padding: 0 var(--spacing-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.8rem;
+}
+
+.preset-btn:hover {
+  background-color: var(--color-border);
 }
 
 /* Minimal styling for range slider */

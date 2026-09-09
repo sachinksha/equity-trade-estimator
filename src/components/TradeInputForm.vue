@@ -3,8 +3,17 @@ import StepperInput from './StepperInput.vue'; // <--- NEW IMPORT
 
 const symbol = defineModel<string>('symbol');
 const buyPrice = defineModel<number | ''>('buyPrice');
+const investmentBudget = defineModel<number | ''>('investmentBudget');
 const qty = defineModel<number | ''>('qty');
 const tradeType = defineModel<'delivery' | 'intraday'>('tradeType');
+
+defineProps<{
+  suggestedQty: number;
+}>();
+
+const applySuggestedQty = (suggestedQty: number) => {
+  qty.value = suggestedQty;
+};
 </script>
 
 <template>
@@ -57,6 +66,18 @@ const tradeType = defineModel<'delivery' | 'intraday'>('tradeType');
         />
       </div>
 
+      <!-- Investment Budget -->
+      <div class="input-group">
+        <label for="investmentBudget">Investment Budget (₹)</label>
+        <StepperInput
+          id="investmentBudget"
+          v-model="investmentBudget"
+          :min="0"
+          :step="100"
+          placeholder="0"
+        />
+      </div>
+
       <!-- Quantity (Using Stepper) -->
       <div class="input-group">
         <label for="qty">Quantity</label>
@@ -67,6 +88,15 @@ const tradeType = defineModel<'delivery' | 'intraday'>('tradeType');
           :step="1" 
           placeholder="0" 
         />
+        <div v-if="suggestedQty > 0" class="quantity-suggestion">
+          <span>Suggested: {{ suggestedQty }} shares</span>
+          <button type="button" class="use-suggestion" @click="applySuggestedQty(suggestedQty)">
+            Use suggestion
+          </button>
+        </div>
+        <span v-else-if="investmentBudget && buyPrice" class="quantity-hint">
+          Budget is below the buy price.
+        </span>
       </div>
     </div>
   </div>
@@ -95,6 +125,28 @@ const tradeType = defineModel<'delivery' | 'intraday'>('tradeType');
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+}
+
+.quantity-suggestion,
+.quantity-hint {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+.quantity-suggestion {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-sm);
+}
+
+.use-suggestion {
+  height: auto;
+  min-height: 28px;
+  padding: var(--spacing-xs) var(--spacing-sm);
+  font-size: 0.75rem;
+  color: var(--bg-surface);
 }
 
 /* Find the 'label' selector and update it */
