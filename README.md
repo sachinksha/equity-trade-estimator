@@ -103,4 +103,8 @@ Because the reverse-calculators utilize the forward-math functions dynamically, 
 
 ## License
 
-This project is open-source and available for personal use and modification.
+Copyright (C) 2026 Sachin Kiran Shah.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [LICENSE](LICENSE).
+
+Third-party libraries keep their own licences.
