@@ -1,5 +1,5 @@
 {
-  "name": "trade-estimator",
+  "name": "equity-trade-estimator",
   "private": true,
   "version": "0.0.0",
   "type": "module",

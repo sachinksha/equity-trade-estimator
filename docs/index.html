@@ -1,5 +1,5 @@
-<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>trade-estimator</title><meta name="description" content="Documentation for trade-estimator"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
-<div class="tsd-toolbar-contents container"><a href="index.html" class="title">trade-estimator</a>
+<!DOCTYPE html><html class="default" lang="en" data-base="./"><head><meta charset="utf-8"/><meta http-equiv="x-ua-compatible" content="IE=edge"/><title>equity-trade-estimator</title><meta name="description" content="Documentation for equity-trade-estimator"/><meta name="viewport" content="width=device-width, initial-scale=1"/><link rel="stylesheet" href="assets/style.css"/><link rel="stylesheet" href="assets/highlight.css"/><script defer src="assets/main.js"></script><script async src="assets/icons.js" id="tsd-icons-script"></script><script async src="assets/search.js" id="tsd-search-script"></script><script async src="assets/navigation.js" id="tsd-nav-script"></script></head><body><script>document.documentElement.dataset.theme = localStorage.getItem("tsd-theme") || "os";document.body.style.display="none";setTimeout(() => window.app?app.showPage():document.body.style.removeProperty("display"),500)</script><header class="tsd-page-toolbar">
+<div class="tsd-toolbar-contents container"><a href="index.html" class="title">equity-trade-estimator</a>
 <div id="tsd-toolbar-links"></div><button id="tsd-search-trigger" class="tsd-widget" aria-label="Search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-search"></use></svg></button><dialog id="tsd-search" aria-label="Search"><input role="combobox" id="tsd-search-input" aria-controls="tsd-search-results" aria-autocomplete="list" aria-expanded="true" autocapitalize="off" autocomplete="off" placeholder="Search the docs" maxLength="100"/>
 <ul role="listbox" id="tsd-search-results"></ul>
 <div id="tsd-search-status" aria-live="polite" aria-atomic="true">
@@ -7,21 +7,20 @@
 <div class="container container-main">
 <div class="col-content">
 <div class="tsd-page-title">
-<h1>trade-estimator</h1></div>
-<div class="tsd-panel tsd-typography"><h1 id="trade-estimator-simulator-📈" class="tsd-anchor-link">Trade Estimator &amp; Simulator 📈<a href="#trade-estimator-simulator-📈" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
+<h1>equity-trade-estimator</h1></div>
+<div class="tsd-panel tsd-typography"><h1 id="equity-trade-estimator-simulator-📈" class="tsd-anchor-link">Equity Trade Estimator &amp; Simulator 📈<a href="#equity-trade-estimator-simulator-📈" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h1>
 <p>A sleek, purely client-side web application built to simulate equity trades and estimate expenses, net profit, and stop-loss margins for the Indian stock market.</p>
-<p><strong>Live App Here:</strong> <a href="https://trade-estimator-equity.vercel.app/">https://trade-estimator-equity.vercel.app/</a></p>
-<p><strong>Developer Documentation:</strong> <a href="https://sachinksha.github.io/trade-estimator/">https://your-username.github.io/trade-estimator/</a></p>
+<p><strong>Live App Here:</strong> <a href="https://equity-trade-estimator.sachinkiranshah.com/">https://equity-trade-estimator.sachinkiranshah.com/</a></p>
+<p><strong>Developer Documentation:</strong> <a href="https://sachinksha.github.io/equity-trade-estimator/">https://sachinksha.github.io/equity-trade-estimator/</a></p>
 <p>This tool is designed for precise risk management and profit planning. It perfectly mimics complex brokerage tax structures (Brokerage, STT, Exchange Txn Fees, GST, SEBI charges, Stamp Duty, and DP charges) to give you the exact Net P/L you can expect from a trade.</p>
 <hr>
 <h2 id="key-features" class="tsd-anchor-link">Key Features<a href="#key-features" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
 <ul>
-<li><strong>Dynamic Two-Way Binding:</strong> Adjust your desired Net Profit %, Absolute Profit (₹), or Target Price, and watch the other variables reverse-calculate instantly using a built-in binary search algorithm.</li>
-<li><strong>Risk Management (Stop Loss):</strong> Define your maximum acceptable absolute loss (e.g., &quot;I only want to lose ₹500&quot;) and the program will calculate the exact Stop Loss price required to honor that limit after taxes.</li>
-<li><strong>Accurate Expense Simulation:</strong> Expense formulas are strictly matched to standard Indian discount broker models (like Zerodha), handling both Delivery and Intraday tax brackets separately.</li>
-<li><strong>History Queue:</strong> Temporarily stores your last 10 simulation runs for easy comparison. Click on any historical record to instantly repopulate it into the estimator board.</li>
-<li><strong>Privacy First:</strong> 100% client-side computation. No data is persisted on any server, and state clears on a hard refresh.</li>
-<li><strong>Beautiful Pastel UI:</strong> Minimalist, responsive design with a custom Light/Dark mode toggle, utilizing smooth CSS variables and the 'Ubuntu' font.</li>
+<li><strong>Dynamic Two-Way Binding:</strong> Adjust your desired Net Profit %, Absolute Profit (₹), or Target Price, and watch the other variables reverse-calculate instantly.</li>
+<li><strong>Risk Management (Stop Loss):</strong> Define your maximum acceptable absolute loss and the program will calculate the exact Stop Loss price required.</li>
+<li><strong>Independent Leg Calculation:</strong> Expense simulation is modeled strictly after standard ledger logic (referencing <code>CN Exp Wrkg.xlsx</code>), splitting the Buy and Sell transactions into separate entries to ensure penny-perfect rounding for Stamp Duty, STT, and GST.</li>
+<li><strong>History Queue:</strong> Temporarily stores your last 10 simulation runs for easy comparison.</li>
+<li><strong>Privacy First:</strong> 100% client-side computation.</li>
 </ul>
 <hr>
 <h2 id="tech-stack" class="tsd-anchor-link">Tech Stack<a href="#tech-stack" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -31,7 +30,7 @@
 <li><strong>Build Tool:</strong> Vite</li>
 <li><strong>Testing:</strong> Vitest (Built strictly using Test-Driven Development)</li>
 <li><strong>Styling:</strong> Pure CSS (Variables, Flexbox, Grid) — zero inline styles.</li>
-<li><strong>Deployment:</strong> Vercel</li>
+<li><strong>Deployment:</strong> Cloudflare Pages (builds on every push to <code>main</code>)</li>
 </ul>
 <hr>
 <h2 id="getting-started" class="tsd-anchor-link">Getting Started<a href="#getting-started" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -92,7 +91,7 @@
 <div class="tsd-theme-toggle"><label class="settings-label" for="tsd-theme">Theme</label><select id="tsd-theme"><option value="os">OS</option><option value="light">Light</option><option value="dark">Dark</option></select></div></div></details></div>
 <details open class="tsd-accordion tsd-page-navigation"><summary class="tsd-accordion-summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><use href="assets/icons.svg#icon-chevronDown"></use></svg>
 <h3>On This Page</h3></summary>
-<div class="tsd-accordion-details"><a href="#trade-estimator-simulator-📈"><span>Trade <wbr/>Estimator &amp; <wbr/>Simulator 📈</span></a>
+<div class="tsd-accordion-details"><a href="#equity-trade-estimator-simulator-📈"><span>Equity <wbr/>Trade <wbr/>Estimator &amp; <wbr/>Simulator 📈</span></a>
 <ul>
 <li><a href="#key-features"><span>Key <wbr/>Features</span></a></li>
 <li><a href="#tech-stack"><span>Tech <wbr/>Stack</span></a></li>
@@ -106,7 +105,7 @@
 <li><a href="#how-to-use-the-app"><span>How to <wbr/>Use the <wbr/>App</span></a></li>
 <li><a href="#license"><span>License</span></a></li></ul></div></details></div>
 <div class="site-menu">
-<nav class="tsd-navigation"><a href="modules.html">trade-estimator</a>
+<nav class="tsd-navigation"><a href="modules.html">equity-trade-estimator</a>
 <ul class="tsd-small-nested-navigation" id="tsd-nav-container">
 <li>Loading...</li></ul></nav></div></div></div><footer>
 <p class="tsd-generator">Generated using <a href="https://typedoc.org/" target="_blank">TypeDoc</a></p></footer>

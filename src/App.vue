@@ -87,7 +87,7 @@ const handleSelectTrade = (record: HistoryRecord) => {
     <!-- Header Area -->
     <header class="app-header">
       <div class="header-content">
-        <h1>Trade Estimator</h1>
+        <h1>Equity Trade Estimator</h1>
         <button 
           @click="toggleTheme" 
           class="theme-toggle" 
