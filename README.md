@@ -3,7 +3,7 @@
 
 A sleek, purely client-side web application built to simulate equity trades and estimate expenses, net profit, and stop-loss margins for the Indian stock market. 
 
-**Live App Here:** [https://trade-estimator-equity.vercel.app/](https://trade-estimator-equity.vercel.app/)
+**Live App Here:** [https://equity-trade-estimator.sachinkiranshah.com/](https://equity-trade-estimator.sachinkiranshah.com/)
 
 **Developer Documentation:** [https://your-username.github.io/trade-estimator/](https://sachinksha.github.io/trade-estimator/)
 
@@ -27,7 +27,7 @@ This tool is designed for precise risk management and profit planning. It perfec
 * **Build Tool:** Vite
 * **Testing:** Vitest (Built strictly using Test-Driven Development)
 * **Styling:** Pure CSS (Variables, Flexbox, Grid) — zero inline styles.
-* **Deployment:** Vercel
+* **Deployment:** Cloudflare Pages (builds on every push to `main`)
 
 ---
 

@@ -141,6 +141,14 @@ const handleSelectTrade = (record: HistoryRecord) => {
 
       </div>
     </main>
+
+    <footer class="app-footer">
+      <p>
+        For educational purposes only. Not investment advice. I am not a SEBI-registered adviser.
+        Charges are estimates and may differ from your broker's contract note; always check with your broker.
+      </p>
+      <p>Made by <a href="https://sachinkiranshah.com/">Sachin Kiran Shah</a></p>
+    </footer>
   </div>
 </template>
 
@@ -178,6 +186,25 @@ const handleSelectTrade = (record: HistoryRecord) => {
 
 .theme-toggle:hover {
   background-color: var(--color-neutral);
+}
+
+/* Disclaimer footer */
+.app-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--spacing-md) var(--spacing-sm) var(--spacing-lg);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.app-footer p {
+  margin: 0 0 var(--spacing-xs);
+}
+
+.app-footer a {
+  color: inherit;
 }
 
 /* Main Layout Grid */
