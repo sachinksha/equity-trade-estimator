@@ -20,7 +20,7 @@
 <li><strong>Risk Management (Stop Loss):</strong> Define your maximum acceptable absolute loss and the program will calculate the exact Stop Loss price required.</li>
 <li><strong>Independent Leg Calculation:</strong> Expense simulation is modeled strictly after standard ledger logic (referencing <code>CN Exp Wrkg.xlsx</code>), splitting the Buy and Sell transactions into separate entries to ensure penny-perfect rounding for Stamp Duty, STT, and GST.</li>
 <li><strong>History Queue:</strong> Temporarily stores your last 10 simulation runs for easy comparison.</li>
-<li><strong>Privacy First:</strong> 100% client-side computation.</li>
+<li><strong>Privacy First:</strong> 100% client-side computation; your trades are never sent anywhere. The site counts anonymous page views with Cloudflare Web Analytics (no cookies, no personal data).</li>
 </ul>
 <hr>
 <h2 id="tech-stack" class="tsd-anchor-link">Tech Stack<a href="#tech-stack" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
@@ -74,8 +74,18 @@
 <li><strong>Reload:</strong> Click on any previously saved card in the sidebar to load its exact configuration back into the main estimator board.</li>
 </ol>
 <hr>
+<h2 id="versions" class="tsd-anchor-link">Versions<a href="#versions" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
+<p>Each release has a version number (<code>version</code> in package.json) and a git tag like <code>v1.2.0</code>. The estimator shows it at the foot of the page, with the exact commit in its tooltip. Every push to <code>main</code> still deploys; the commit tells those deploys apart, and the version names the releases worth naming.</p>
+<ul>
+<li><strong>Patch</strong> (1.0.<strong>1</strong>): fixes only.</li>
+<li><strong>Minor</strong> (1.<strong>1</strong>.0): something new or changed that users would notice.</li>
+<li><strong>Major</strong> (<strong>2</strong>.0.0): breaks something users had: saved estimates or shared links.</li>
+</ul>
+<p>To release, with everything committed: <code>npm version patch</code> (or <code>minor</code>, <code>major</code>) updates package.json, commits and tags it; then <code>git push --follow-tags</code>. Pushing a tag on its own never deploys.</p>
 <h2 id="license" class="tsd-anchor-link">License<a href="#license" aria-label="Permalink" class="tsd-anchor-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="assets/icons.svg#icon-anchor"></use></svg></a></h2>
-<p>This project is open-source and available for personal use and modification.</p>
+<p>Copyright (C) 2026 Sachin Kiran Shah.</p>
+<p>This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See <a href="media/LICENSE">LICENSE</a>.</p>
+<p>Third-party libraries keep their own licences.</p>
 </div></div>
 <div class="col-sidebar">
 <div class="page-menu">
@@ -103,6 +113,7 @@
 <li><a href="#3-running-tests-tdd"><span>3. <wbr/>Running <wbr/>Tests (<wbr/>TDD)</span></a></li></ul></li>
 <li><a href="#configuration-updating-taxes-brokerage"><span>Configuration: <wbr/>Updating <wbr/>Taxes &amp; <wbr/>Brokerage</span></a></li>
 <li><a href="#how-to-use-the-app"><span>How to <wbr/>Use the <wbr/>App</span></a></li>
+<li><a href="#versions"><span>Versions</span></a></li>
 <li><a href="#license"><span>License</span></a></li></ul></div></details></div>
 <div class="site-menu">
 <nav class="tsd-navigation"><a href="modules.html">equity-trade-estimator</a>

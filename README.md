@@ -17,7 +17,7 @@ This tool is designed for precise risk management and profit planning. It perfec
 * **Risk Management (Stop Loss):** Define your maximum acceptable absolute loss and the program will calculate the exact Stop Loss price required.
 * **Independent Leg Calculation:** Expense simulation is modeled strictly after standard ledger logic (referencing `CN Exp Wrkg.xlsx`), splitting the Buy and Sell transactions into separate entries to ensure penny-perfect rounding for Stamp Duty, STT, and GST. 
 * **History Queue:** Temporarily stores your last 10 simulation runs for easy comparison.
-* **Privacy First:** 100% client-side computation.
+* **Privacy First:** 100% client-side computation; your trades are never sent anywhere. The site counts anonymous page views with Cloudflare Web Analytics (no cookies, no personal data).
 ---
 
 ## Tech Stack
