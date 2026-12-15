@@ -80,6 +80,10 @@ const handleSelectTrade = (record: HistoryRecord) => {
   // Smoothly scroll back to the top of the form (super helpful on mobile!)
   window.scrollTo({ top: 0, behavior: 'smooth' });
 };
+
+// Shown in the footer; set at build time (vite.config.ts).
+const appVersion = __APP_VERSION__
+const appBuild = __APP_BUILD__
 </script>
 
 <template>
@@ -148,6 +152,7 @@ const handleSelectTrade = (record: HistoryRecord) => {
         Charges are estimates and may differ from your broker's contract note; always check with your broker.
       </p>
       <p>Made by <a href="https://sachinkiranshah.com/">Sachin Kiran Shah</a></p>
+      <p class="app-version" :title="`Build ${appBuild}`">v{{ appVersion }}</p>
     </footer>
   </div>
 </template>
@@ -205,6 +210,11 @@ const handleSelectTrade = (record: HistoryRecord) => {
 
 .app-footer a {
   color: inherit;
+}
+
+.app-footer .app-version {
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Main Layout Grid */
